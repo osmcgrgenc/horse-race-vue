@@ -20,7 +20,17 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(horse, idx) in sortedHorses" :key="horse.id" class="horse-row group cursor-pointer" @click="selectHorse(horse.id)" role="button" :aria-label="'View details for ' + horse.name">
+          <tr
+            v-for="(horse, idx) in sortedHorses"
+            :key="horse.id"
+            class="horse-row group cursor-pointer"
+            role="button"
+            tabindex="0"
+            :aria-label="'View details for ' + horse.name"
+            @click="selectHorse(horse.id)"
+            @keydown.enter.prevent="selectHorse(horse.id)"
+            @keydown.space.prevent="selectHorse(horse.id)"
+          >
             <td class="py-2 pl-2 rounded-l-xl bg-white/5 border-l-2 relative overflow-hidden" :style="{ borderLeftColor: horse.color }">
               <!-- Leader Ribbon -->
               <div v-if="idx === 0 && horse.points > 0" class="absolute top-0 right-0 bg-accent text-[8px] font-black px-2 py-0.5 rounded-bl-lg transform scale-90 origin-top-right text-primary-bg">

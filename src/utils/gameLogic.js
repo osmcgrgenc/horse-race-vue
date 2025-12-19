@@ -31,12 +31,20 @@ export const generateHorses = () => {
     }));
 };
 
+const shuffle = (items) => {
+    const array = [...items];
+    for (let i = array.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+};
+
 export const generateSchedule = (horses) => {
     const lengths = [1200, 1400, 1600, 1800, 2000, 2200];
     return lengths.map((length, index) => {
         // Randomly select 10 horses from the 20 available
-        const selectedHorses = [...horses]
-            .sort(() => 0.5 - Math.random())
+        const selectedHorses = shuffle(horses)
             .slice(0, 10)
             .map(h => h.id);
 

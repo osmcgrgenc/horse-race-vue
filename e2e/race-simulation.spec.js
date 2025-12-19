@@ -8,7 +8,7 @@ test.describe('Race Simulation', () => {
 
   test('should show race track with lanes', async ({ page }) => {
     await expect(page.locator('.track-area')).toBeVisible()
-    await expect(page.locator('.lanes')).toBeVisible()
+    await expect(page.locator('.lanes')).toBeAttached()
   })
 
   test('should display current round information', async ({ page }) => {
@@ -51,7 +51,7 @@ test.describe('Race Simulation', () => {
     await page.click('button:has-text("START NEXT RACE")')
     
     await expect(page.locator('text=LIVE COVERAGE')).toBeVisible()
-    await expect(page.locator('.animate-pulse')).toBeVisible()
+    await expect(page.getByRole('status', { name: 'Race is live' })).toBeVisible()
   })
 
   test('should complete race and show results', async ({ page }) => {

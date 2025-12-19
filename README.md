@@ -32,6 +32,16 @@ npm run dev      # gelistirme sunucusu
 npm run build    # production build
 npm run preview  # production onizleme
 npm run test     # vitest
+npm run test:e2e # playwright e2e
+npm run test:e2e:ui # playwright UI modu
+```
+
+## E2E Testler
+
+Ilk calistirma icin Playwright browserlarini yukleyin:
+
+```bash
+npx playwright install
 ```
 
 ## GitHub Pages

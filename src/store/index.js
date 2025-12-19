@@ -1,16 +1,18 @@
 import { createStore } from 'vuex';
 import { generateHorses, generateSchedule } from '../utils/gameLogic';
 
-export default createStore({
-  state: {
-    horses: [],
-    schedule: [],
-    currentRound: -1,
-    isRunning: false,
-    results: [], // Array of objects: { round: number, results: [ { horseId, time, rank } ] }
-    isGenerated: false,
-    selectedHorseId: null
-  },
+const createState = () => ({
+  horses: [],
+  schedule: [],
+  currentRound: -1,
+  isRunning: false,
+  results: [], // Array of objects: { round: number, results: [ { horseId, time, rank } ] }
+  isGenerated: false,
+  selectedHorseId: null
+});
+
+export const storeOptions = {
+  state: createState,
   mutations: {
     SET_HORSES(state, horses) {
       state.horses = horses;
@@ -29,6 +31,9 @@ export default createStore({
     },
     ADD_RESULT(state, result) {
       state.results.push(result);
+    },
+    RESET_RESULTS(state) {
+      state.results = [];
     },
     UPDATE_HORSE_POSITION(state, { horseId, position }) {
       const horse = state.horses.find(h => h.id === horseId);
@@ -61,7 +66,7 @@ export default createStore({
       commit('SET_IS_GENERATED', true);
       commit('SET_CURRENT_ROUND', -1);
       commit('SET_IS_RUNNING', false);
-      state.results = [];
+      commit('RESET_RESULTS');
     },
     async startNextRound({ state, commit, dispatch }) {
       if (state.currentRound >= 5) return;
@@ -94,4 +99,8 @@ export default createStore({
       return state.horses.filter(h => horseIds.includes(h.id));
     }
   }
-});
+};
+
+const store = createStore(storeOptions);
+
+export default store;

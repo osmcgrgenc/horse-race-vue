@@ -76,7 +76,7 @@
 </template>
 
 <script setup>
-import { computed, watch } from 'vue';
+import { computed, onBeforeUnmount, watch } from 'vue';
 import { useStore } from 'vuex';
 
 const store = useStore();
@@ -94,6 +94,10 @@ watch(isRunning, (newVal) => {
   } else {
     clearInterval(intervalId);
   }
+});
+
+onBeforeUnmount(() => {
+  clearInterval(intervalId);
 });
 
 const simulateRace = () => {

@@ -39,25 +39,32 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useStore } from 'vuex';
 
 const store = useStore();
 const results = computed(() => store.state.results);
 const isComplete = computed(() => results.value.length === 6);
+const isDismissed = ref(false);
 
 const champion = computed(() => {
-  if (!isComplete.value) return null;
+  if (!isComplete.value || isDismissed.value) return null;
   return [...store.state.horses].sort((a, b) => b.points - a.points)[0];
 });
 
 const close = () => {
-  // Just visually close for now or let them stay on the screen
+  isDismissed.value = true;
 };
 
 const resetGame = () => {
   window.location.reload(); // Simple reset for now or call a Reset Game action
 };
+
+watch(isComplete, (complete) => {
+  if (!complete) {
+    isDismissed.value = false;
+  }
+});
 
 const confettiStyle = (i) => {
   const colors = ['#38bdf8', '#fbbf24', '#f472b6', '#4ade80', '#ffffff'];

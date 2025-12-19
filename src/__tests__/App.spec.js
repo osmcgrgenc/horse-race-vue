@@ -68,12 +68,14 @@ describe('App Component', () => {
   })
 
   it('should call generateGameData when initialize button clicked', async () => {
+    const dispatchSpy = vi.spyOn(store, 'dispatch')
+
     const wrapper = mount(App, {
       global: { plugins: [store] }
     })
     
     await wrapper.find('button').trigger('click')
-    expect(store._actions.generateGameData).toHaveBeenCalled()
+    expect(dispatchSpy).toHaveBeenCalledWith('generateGameData')
   })
 
   it('should show mobile navigation on small screens', async () => {

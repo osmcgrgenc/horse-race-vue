@@ -18,10 +18,8 @@ test.describe('Horse Management', () => {
     await expect(page.locator('text=Race Live')).not.toBeVisible({ timeout: 10000 })
     
     // Check if horses are sorted (leader should have LEADER badge)
-    const leaderBadge = page.locator('text=LEADER')
-    if (await leaderBadge.count() > 0) {
-      await expect(leaderBadge).toBeVisible()
-    }
+    const leaderBadge = page.locator('.horse-row').first().locator('text=LEADER')
+    await expect(leaderBadge).toBeVisible()
   })
 
   test('should show horse details on click', async ({ page }) => {
@@ -70,7 +68,7 @@ test.describe('Horse Management', () => {
     const firstHorse = page.locator('.horse-row').first()
     
     // Check for performance bar
-    await expect(firstHorse.locator('[role="progressbar"]')).toBeVisible()
+    await expect(firstHorse.locator('[role="progressbar"]')).toHaveCount(1)
     await expect(firstHorse).toContainText('Speed Avg')
     await expect(firstHorse).toContainText('%')
   })

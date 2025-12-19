@@ -30,7 +30,7 @@ test.describe('Horse Racing Championship', () => {
     await page.click('button:has-text("INITIALIZE CHAMPIONSHIP")')
     await page.click('button:has-text("START NEXT RACE")')
     
-    await expect(page.locator('.badge')).toContainText('Race Live')
+    await expect(page.getByText('Race Live', { exact: true })).toBeVisible()
     await expect(page.locator('text=LIVE COVERAGE')).toBeVisible()
     
     // Wait for race to finish

@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { createStore } from 'vuex'
-import storeConfig from '../store/index.js'
+import { storeOptions } from '../store/index.js'
 
 describe('Vuex Store', () => {
   let store
 
   beforeEach(() => {
-    store = createStore(storeConfig)
+    store = createStore(storeOptions)
   })
 
   describe('Initial State', () => {
