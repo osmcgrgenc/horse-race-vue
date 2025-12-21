@@ -12,8 +12,9 @@
         v-for="(round, index) in schedule" 
         :key="round.round"
         role="listitem"
-        class="round-card p-3 rounded-xl border transition-all duration-300"
+        class="round-card p-3 rounded-xl border transition-all duration-300 stagger-fade-in scale-on-hover"
         :class="getRoundClasses(index)"
+        :style="{ animationDelay: (index * 0.08) + 's' }"
         :aria-current="index === currentRound ? 'step' : null"
       >
         <div class="flex justify-between items-center">
@@ -27,7 +28,7 @@
         </div>
         
         <div v-if="index === currentRound" class="mt-2 h-1 bg-accent/20 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Race in progress">
-           <div class="h-full bg-accent animate-pulse w-full"></div>
+           <div class="h-full bg-accent animate-pulse w-full progress-bar glow-pulse"></div>
         </div>
       </div>
     </div>
@@ -47,7 +48,7 @@ const currentRound = computed(() => store.state.currentRound);
 
 const getRoundClasses = (index) => {
   if (index === currentRound.value) {
-    return 'bg-accent/10 border-accent/30 shadow-[0_0_20px_rgba(56,189,248,0.1)]';
+    return 'bg-accent/10 border-accent/30 shadow-[0_0_20px_rgba(212,175,55,0.2)]';
   }
   if (index < currentRound.value) {
     return 'bg-white/2 border-transparent opacity-50 grayscale';
@@ -59,5 +60,22 @@ const getRoundClasses = (index) => {
 <style scoped>
 .round-card {
   cursor: default;
+  opacity: 0;
+  animation: fadeInRight 0.4s ease-out forwards;
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.round-card:hover {
+  transform: translateX(4px);
 }
 </style>

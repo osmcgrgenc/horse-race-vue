@@ -8,16 +8,22 @@
     </div>
 
     <div v-if="results.length" class="space-y-4 overflow-y-auto pr-1" aria-live="polite">
-      <div v-for="roundResult in results.slice().reverse()" :key="roundResult.round" class="round-result-card bg-white/5 rounded-2xl p-3 border border-white/5">
+      <div 
+        v-for="(roundResult, index) in results.slice().reverse()" 
+        :key="roundResult.round" 
+        class="round-result-card bg-white/5 rounded-2xl p-3 border border-white/5 stagger-fade-in"
+        :style="{ animationDelay: (index * 0.1) + 's' }"
+      >
         <div class="flex justify-between items-center mb-3">
            <h4 class="text-[10px] font-bold text-accent bg-accent/10 px-2 py-0.5 rounded-full">Round {{ roundResult.round }} Winners</h4>
         </div>
         
         <div class="space-y-2">
           <div 
-            v-for="horse in roundResult.results.slice(0, 3)" 
+            v-for="(horse, horseIdx) in roundResult.results.slice(0, 3)" 
             :key="horse.horseId"
-            class="flex items-center justify-between p-2 rounded-xl bg-primary-bg/50 border border-white/5"
+            class="flex items-center justify-between p-2 rounded-xl bg-primary-bg/50 border border-white/5 bounce-in"
+            :style="{ animationDelay: (index * 0.1 + horseIdx * 0.05) + 's' }"
           >
             <div class="flex items-center gap-3">
               <div class="rank-circle" :class="getRankClass(horse.rank)" aria-hidden="true">
@@ -72,11 +78,26 @@ const getRankClass = (rank) => {
 .rank-bronze { background: linear-gradient(135deg, #d97706, #78350f); box-shadow: 0 0 10px rgba(217, 119, 6, 0.3); }
 
 .round-result-card {
-  animation: slideIn 0.4s ease-out forwards;
+  opacity: 0;
+  animation: slideInUp 0.5s ease-out forwards;
 }
 
-@keyframes slideIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes slideInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px) scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
+}
+
+.rank-circle {
+  transition: transform 0.3s ease;
+}
+
+.rank-circle:hover {
+  transform: scale(1.2) rotate(5deg);
 }
 </style>

@@ -23,7 +23,8 @@
           <tr
             v-for="(horse, idx) in sortedHorses"
             :key="horse.id"
-            class="horse-row group cursor-pointer"
+            class="horse-row group cursor-pointer stagger-fade-in"
+            :style="{ animationDelay: (idx * 0.05) + 's' }"
             role="button"
             tabindex="0"
             :aria-label="'View details for ' + horse.name"
@@ -53,12 +54,16 @@
                    <span>{{ Math.round((horse.stats.topSpeed + horse.stats.acceleration)/2) }}%</span>
                  </div>
                  <div class="h-1 bg-white/5 rounded-full overflow-hidden" role="progressbar" :aria-valuenow="Math.round((horse.stats.topSpeed + horse.stats.acceleration)/2)" aria-valuemin="0" aria-valuemax="100">
-                   <div class="h-full bg-accent opacity-60" :style="{ width: ((horse.stats.topSpeed + horse.stats.acceleration)/2) + '%' }"></div>
+                   <div class="h-full bg-accent opacity-60 progress-bar" :style="{ width: ((horse.stats.topSpeed + horse.stats.acceleration)/2) + '%' }"></div>
                  </div>
               </div>
             </td>
             <td class="py-2 pr-3 rounded-r-xl bg-white/5 text-right">
-              <span class="text-sm font-black text-white" :class="{ 'text-accent': idx === 0 && horse.points > 0 }">{{ horse.points }}</span>
+              <span 
+                class="text-sm font-black text-white counter-animate" 
+                :class="{ 'text-accent': idx === 0 && horse.points > 0 }"
+                :key="horse.points"
+              >{{ horse.points }}</span>
             </td>
           </tr>
         </tbody>
@@ -87,12 +92,40 @@ const getConditionColor = (val) => {
 
 <style scoped>
 .horse-row {
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  animation: fadeInUp 0.5s ease-out forwards;
 }
+
 .horse-row:hover {
-  transform: translateX(4px);
+  transform: translateX(6px) scale(1.01);
+  background: rgba(212, 175, 55, 0.05);
 }
+
+.horse-row:active {
+  transform: translateX(4px) scale(0.98);
+}
+
 .table-container::-webkit-scrollbar {
   width: 4px;
+}
+
+/* Counter animation trigger */
+.counter-animate {
+  display: inline-block;
+}
+
+.counter-animate.updating {
+  animation: counterPop 0.4s ease-out;
+}
+
+@keyframes counterPop {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+    color: var(--accent-color);
+  }
 }
 </style>
