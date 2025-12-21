@@ -52,7 +52,7 @@ describe('App Component', () => {
       global: { plugins: [store] }
     })
     
-    expect(wrapper.text()).toContain('TRIPLE GRAVITY')
+    expect(wrapper.text()).toContain('TURF MASTER')
     expect(wrapper.text()).toContain('INITIALIZE CHAMPIONSHIP')
   })
 

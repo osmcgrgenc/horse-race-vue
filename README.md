@@ -1,4 +1,4 @@
-# Triple Gravity Horse Racing
+# TurfMaster Horse Racing
 
 Vue 3 + Vite ile geliştirilmiş, 6 turluk bir at yarışı şampiyonası simülatörü. Atları geliştirir, yarış programını oluşturur ve sezonu tamamlayıp şampiyonu belirlersiniz.
 

@@ -6,7 +6,7 @@ test.describe('Horse Racing Championship', () => {
   })
 
   test('should display welcome screen', async ({ page }) => {
-    await expect(page.locator('h1')).toContainText('TRIPLE GRAVITY')
+    await expect(page.locator('h1')).toContainText('TURF MASTER')
     await expect(page.locator('button')).toContainText('INITIALIZE CHAMPIONSHIP')
   })
 

@@ -9,7 +9,7 @@
              </div>
           </div>
           <h1 class="text-4xl md:text-6xl font-racing text-white mb-4 tracking-tighter">
-            TRIPLE <span class="text-accent underline decoration-8 underline-offset-8">GRAVITY</span>
+            TURF <span class="text-accent underline decoration-8 underline-offset-8">MASTER</span>
           </h1>
           <p class="text-secondary text-lg md:text-xl mb-10 max-w-md mx-auto font-medium">
             Master the stables, upgrade your champions, and dominate the digital turf in the most advanced horse racing simulator.
