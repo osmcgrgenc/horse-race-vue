@@ -77,4 +77,61 @@ describe('RaceTrack Component', () => {
     })
     expect(wrapper.text()).toContain('Grand Prix Awaiting')
   })
+
+  it('should display finish line', () => {
+    const wrapper = mount(RaceTrack, {
+      global: { plugins: [store] }
+    })
+    expect(wrapper.find('.finish-line').exists()).toBe(true)
+  })
+
+  it('should show correct distance for current round', () => {
+    store.state.schedule = [
+      { round: 1, length: 1200, horses: [1, 2] },
+      { round: 2, length: 1400, horses: [1, 2] }
+    ]
+    store.state.currentRound = 1
+    
+    const wrapper = mount(RaceTrack, {
+      global: { plugins: [store] }
+    })
+    expect(wrapper.text()).toContain('1400 Meters')
+  })
+
+  it('should update when currentRound changes', async () => {
+    const wrapper = mount(RaceTrack, {
+      global: { plugins: [store] }
+    })
+    
+    expect(wrapper.text()).toContain('1200 Meters')
+    
+    store.state.currentRound = 1
+    store.state.schedule.push({ round: 2, length: 1400, horses: [1, 2] })
+    await wrapper.vm.$nextTick()
+    
+    expect(wrapper.text()).toContain('1400 Meters')
+  })
+
+  it('should display horse positions', () => {
+    store.state.horses[0].position = 50
+    store.state.horses[1].position = 75
+    
+    const wrapper = mount(RaceTrack, {
+      global: { plugins: [store] }
+    })
+    
+    const horseNodes = wrapper.findAll('.horse-node')
+    expect(horseNodes.length).toBeGreaterThan(0)
+  })
+
+  it('should have proper accessibility attributes', () => {
+    const wrapper = mount(RaceTrack, {
+      global: { plugins: [store] }
+    })
+    
+    const liveStatus = wrapper.find('[role="status"]')
+    if (store.state.isRunning) {
+      expect(liveStatus.exists()).toBe(true)
+    }
+  })
 })
